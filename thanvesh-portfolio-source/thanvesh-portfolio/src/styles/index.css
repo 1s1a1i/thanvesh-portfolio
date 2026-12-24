@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   THANVESH design tokens
+   ------------------------------------------------------------------ */
+@theme {
+  --color-bg: #08070d;
+  --color-bg-2: #100c19;
+  --color-card: #171020;
+  --color-purple: #9b5cff;
+  --color-violet: #b68aff;
+  --color-lavender: #d5b8ff;
+  --color-text: #ffffff;
+  --color-muted: #a9a1b5;
+
+  --font-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: rgba(155, 92, 255, 0.45);
+    color: #fff;
+  }
+}
+
+@layer components {
+  /* Purple atmospheric lighting behind sections */
+  .atmosphere {
+    background:
+      radial-gradient(60% 40% at 80% 0%, rgba(155, 92, 255, 0.16), transparent 70%),
+      radial-gradient(50% 35% at 0% 100%, rgba(155, 92, 255, 0.10), transparent 70%),
+      var(--color-bg);
+  }
+
+  .glass {
+    background: rgba(23, 16, 32, 0.55);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(182, 138, 255, 0.16);
+  }
+
+  .glow-border {
+    border: 1px solid rgba(182, 138, 255, 0.22);
+    box-shadow: 0 0 0 1px rgba(155, 92, 255, 0.05), 0 0 28px -8px rgba(155, 92, 255, 0.45);
+  }
+
+  .glow-border:hover {
+    border-color: rgba(182, 138, 255, 0.55);
+    box-shadow: 0 0 0 1px rgba(155, 92, 255, 0.15), 0 0 40px -6px rgba(155, 92, 255, 0.7);
+  }
+
+  .display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-violet);
+  }
+}
+
+/* Respect reduced-motion preferences: stop smooth scrolling and long animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
